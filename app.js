@@ -1,10 +1,10 @@
-
 'use strict';
 const el=id=>document.getElementById(id), answers=[];
 let index=0,feedback=false;
 function openCase(focus=true){
  feedback=false;
  const item=scenarios[index];
+ el('dial').setAttribute('transform','rotate('+(34+index*36)+')');
  el('game-container').hidden=false;el('completion-screen').hidden=true;
  el('card-front').hidden=false;el('card-back').hidden=true;
  el('prev').hidden=index===0;
@@ -18,6 +18,7 @@ function openCase(focus=true){
   b.onclick=()=>{
    if(feedback)return;
    feedback=true;answers[index]=choice;
+   el('choice-summary').textContent=choice.text;
    el('result-title').textContent=choice.feedback.title;
    el('result-explanation').innerHTML=choice.feedback.explanation;
    el('card-front').hidden=true;el('card-back').hidden=false;
@@ -50,4 +51,3 @@ el('save').onclick=()=>{
  const a=document.createElement('a');a.download='AI_교육_윤리_성찰.txt';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 };
 openCase(false)
-

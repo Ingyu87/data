@@ -1,6 +1,5 @@
-
 *{box-sizing:border-box}body{margin:0;background:#edf5f1;color:#203b42;font:500 17px/1.67 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.4}
-main{width:min(780px,100%);margin:0 auto;padding:clamp(15px,3vw,34px) 18px 10px}header,.profile,.row{display:flex;align-items:center;gap:18px}header{margin-bottom:20px}header svg{width:74px;flex-shrink:0}h1{font-size:clamp(23px,4vw,33px)}header p,.tip{font-size:15px;color:#506971}.row{justify-content:space-between;flex-wrap:wrap;gap:8px}.paper{border:1px solid #cfdfda;border-radius:22px;box-shadow:0 8px 36px #264e4312;padding:clamp(16px,3.4vw,32px);background:#fff}strong{color:#146555}button,textarea{font:inherit;border:1.5px solid #d3dfdd;border-radius:12px;background:#f7fbf9;color:#163f45;padding:12px 18px}
+main{width:100%;margin:0 auto;padding:clamp(15px,3vw,34px) 18px 10px}header,.profile,.row{display:flex;align-items:center;gap:18px}header{margin-bottom:20px}header svg{width:74px;flex-shrink:0}h1{font-size:clamp(23px,4vw,33px)}header p,.tip{font-size:15px;color:#506971}.row{justify-content:space-between;flex-wrap:wrap;gap:8px}.paper{border:1px solid #cfdfda;border-radius:22px;box-shadow:0 8px 36px #264e4312;padding:clamp(16px,3.4vw,32px);background:#fff}strong{color:#146555}button,textarea{font:inherit;border:1.5px solid #d3dfdd;border-radius:12px;background:#f7fbf9;color:#163f45;padding:12px 18px}
 button,summary{font-weight:700;cursor:pointer}button{min-height:44px}button.text{background:none;border:none;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 button.primary{background:#146555;color:white;border-color:#146555}button:hover{border-color:#178575;filter:brightness(.96)}button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #ed914d;outline-offset:2px}h2:focus{outline:none}
 #progress-bar{display:flex;gap:5px;margin:8px auto 22px}#progress-bar i{height:6px;flex:1;border-radius:4px;background:#dce9e6}#progress-bar i.done{background:#178575}#progress-bar i.active{background:#ea8156}h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 12px}
@@ -9,3 +8,58 @@ button.primary{background:#146555;color:white;border-color:#146555}button:hover{
 .tip{text-align:center;margin:16px 0}label{display:block;font-weight:bold;margin:14px 0 6px}textarea{width:100%;resize:vertical;margin:0 0 15px;padding:12px;font-size:16px}
 @media(max-width:540px){main{padding:14px 10px}body{font-size:16px}header{gap:10px}header svg{width:50px}header p,.tip{font-size:14px}.profile{flex-direction:column;align-items:flex-start}#profile-character-container{width:65px}button{padding:11px 12px}.choice{gap:9px}}
 footer{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;font:13px/1.6 'Malgun Gothic',sans-serif;color:#52637b;background:#fff;padding:12px;text-align:center;border-top:1px solid #dde5e9}footer a{color:#1b4962;text-underline-offset:3px}@media print{footer{display:none}}
+
+/* 긴 질문과 선택지를 나란히 두고 작은 화면에서는 차례로 읽는다. */
+body{display:flex;flex-direction:column;min-height:100dvh;background:#f4f5ef;color:#183f3f}
+main{flex:1;display:flex;flex-direction:column;width:100%;padding:0 max(env(safe-area-inset-right),6px) 0 max(env(safe-area-inset-left),6px);margin:0;min-width:0}
+header{padding:clamp(12px,1.6dvh,24px) clamp(10px,1.9vw,42px);margin:0;gap:15px}
+header svg{width:clamp(48px,4.9vw,76px)}header h1{font-size:clamp(22px,2.1vw,39px);letter-spacing:-.055em}header p{font-size:clamp(14px,1vw,19px)}
+.paper{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;background:white;border:none;box-shadow:0 2px 8px #132f350c;border-radius:20px;overflow:hidden;padding:0}
+.paper[hidden],article[hidden]{display:none!important}
+#game-container>.row{padding:9px clamp(14px,2vw,38px) 4px;min-height:55px}
+#progress-bar{margin:0 clamp(14px,2vw,38px) 17px;gap:8px}#progress-bar i{height:7px}
+#step{font-size:clamp(17px,1.25vw,24px);font-variant-numeric:tabular-nums}
+#prev{padding-block:4px}
+#card-front,#card-back,#completion-screen:not([hidden]){display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.storyside,.workside{display:flex;flex-direction:column;gap:clamp(12px,2dvh,28px);padding:clamp(22px,3vw,72px);min-width:0;justify-content:center}
+.storyside{background:radial-gradient(ellipse at 100% 95%,#197268,transparent 75%),#103f40;color:#fffbef;overflow:hidden;position:relative}
+.storyside h2{font-size:clamp(26px,2.55vw,53px);line-height:1.32;letter-spacing:-.055em;margin:0;text-wrap:balance}
+.storyside p{font-size:clamp(18px,1.38vw,31px);line-height:1.83}
+.storyside strong,.storyside .flag{color:#92e5c4;letter-spacing:.01em;font-weight:700;font-size:clamp(16px,1.02vw,22px)}
+.storyside .flag{display:flex;align-items:center;gap:9px}
+.flag::before{content:'';width:9px;height:9px;border-radius:50%;background:#ffbb71;box-shadow:0 0 0 4px #ffd09320}
+.storyside .route{width:100%;margin-top:auto;max-height:23dvh;align-self:flex-end}
+#scenario-description{margin:0}
+.workside{padding:clamp(18px,2.4vw,55px);gap:clamp(12px,2dvh,24px)}
+#choices-container{display:grid;grid-auto-rows:1fr;gap:clamp(10px,2dvh,24px);flex:1}
+.choice{text-align:left;border:1.5px solid #cedfda;border-radius:20px;background:#f9fbf8;padding:clamp(16px,2vw,40px);gap:clamp(12px,1.25vw,26px);color:#153638;font-size:clamp(17px,1.29vw,31px);line-height:1.72;letter-spacing:-.02em;transition:background .17s,border-color .17s}
+.choice span{min-width:clamp(36px,3vw,60px);height:clamp(36px,3vw,60px);background:#e2f0ea;color:#155b4b;font-size:1em}
+.choice::after{content:'';display:block;margin-left:auto;flex:none;width:.42em;height:.42em;border-top:2px solid #529783;border-right:2px solid #529783;transform:rotate(45deg)}
+.choice:is(:hover,:focus-visible){background:#e6f5ed;border-color:#278573;filter:none}
+.choice:is(:hover,:focus-visible) span{background:#186b5b;color:white}
+#result-explanation{margin:0;line-height:1.82;font-size:clamp(17px,1.35vw,29px)}#result-explanation p:first-child{margin-bottom:1.5em}
+#result-explanation ul{padding:1.35em;border-radius:18px}
+#result-explanation li{font-size:.94em}
+#card-back button,#completion-screen button{font-size:clamp(16px,1.07vw,23px)}
+#completion-screen:not([hidden]){grid-template-rows:auto}
+.profile{display:grid;gap:15px}.profile strong{display:block;margin-bottom:14px}.profile h2{margin-bottom:15px}
+#profile-character-container{width:clamp(80px,8vw,175px)}
+#profile-character-container svg{width:100%;height:auto}
+#completion-screen .tip{color:#d4ebe9;text-align:left;font-size:clamp(14px,1vw,20px)}
+#completion-screen .workside{font-size:clamp(17px,1.28vw,26px)}
+#completion-screen label,#completion-screen textarea{margin:0}
+#completion-screen textarea{min-height:19dvh;font-size:inherit}
+#review-container{max-height:34dvh;overflow:auto;font-size:.92em;padding:0 12px}
+#notice{margin:10px 0}
+@media(max-width:850px){
+ main{padding:0 max(3px,env(safe-area-inset-right)) 0 max(3px,env(safe-area-inset-left))}
+ header{padding:13px 10px;gap:10px}header p{font-size:13px}header svg{width:45px}
+ #card-front,#card-back,#completion-screen:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ #game-container>.row{min-height:36px;padding:6px 14px}#step,#prev{font-size:15px}#prev{padding:2px;min-height:30px}
+ #progress-bar{margin:0 14px 10px;gap:4px}#progress-bar i{height:5px}
+ .storyside,.workside{padding:16px;gap:9px}.storyside .flag{font-size:14px}.storyside .route{display:none}
+ .storyside h2{font-size:22px}.storyside p{font-size:16px;line-height:1.64}.choice{padding:13px;gap:10px;font-size:16px;line-height:1.55;border-radius:15px}.choice span{height:28px;min-width:28px}
+ #choices-container{grid-auto-rows:auto;gap:9px}.workside{padding:12px}.choice::after{display:none}
+ #notice{font-size:13px;padding:0 12px}.profile{gap:6px}.profile h2,.profile strong{margin:0 0 8px}#completion-screen .tip{margin:5px 0}
+}
+@media(max-height:660px) and (min-width:851px){.storyside,.workside{padding:19px;gap:10px}.storyside .route{max-height:13dvh}.choice{padding:12px;font-size:17px}#notice{margin:6px 0}#game-container>.row{min-height:40px}#progress-bar{margin-bottom:10px}}
