@@ -1,24 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 교육 윤리 나침반</title>
+<link rel="icon" type="image/png" sizes="192x192" href="https://ingyu87.github.io/data/class-icon.png"><link rel="apple-touch-icon" href="https://ingyu87.github.io/data/class-icon.png"><meta property="og:title" content="AI 교육 윤리 나침반"><meta property="og:description" content="열 가지 수업 사례로 돌아보는 교사의 선택"><meta property="og:image" content="https://ingyu87.github.io/data/og.jpg?v=26art"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 교육 윤리 나침반"><meta property="og:type" content="website"><meta property="og:url" content="https://ingyu87.github.io/data/"><meta property="og:site_name" content="인규AI월드"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 교육 윤리 나침반"><meta name="twitter:description" content="열 가지 수업 사례로 돌아보는 교사의 선택"><meta name="twitter:image" content="https://ingyu87.github.io/data/og.jpg?v=26art"><meta name="twitter:image:alt" content="AI 교육 윤리 나침반"><title>AI 교육 윤리 나침반</title>
 <meta name="description" content="교실 속 AI 활용 사례 열 가지를 읽고, 내가 중요하게 여기는 교육적 가치를 살펴봅니다.">
 <link href="./style.css" rel="stylesheet"><script defer src="./cases.js"></script><script defer src="./app.js"></script>
 </head><body><main>
-<header><svg aria-hidden="true" viewBox="0 0 76 76"><circle cx="38" cy="38" r="37" fill="#145355"/><circle cx="38" cy="38" r="29" fill="#f6edd8"/><g stroke="#236f67" stroke-width="2"><path d="M38 12v6m0 40v6M12 38h6m40 0h6"/></g><path d="M19 58 32 32 57 18 44 44Z" fill="#ea8156"/><path d="M19 58 32 32 44 44Z" fill="#267b79"/><circle cx="38" cy="38" r="4" fill="#fff8e9"/></svg><div><h1>AI 교육 윤리 나침반</h1><p>교실 속 열 가지 상황에서 선생님은 어떤 결정을 내리시겠어요?</p></div></header>
+<header><img class="crest" src="./compass.png" alt=""><div><h1>AI 교육 윤리 나침반</h1><p>교실 속 열 가지 상황에서 선생님은 어떤 결정을 내리시겠어요?</p></div></header>
 <section class="paper" id="game-container">
 <div class="row"><strong id="step">상황 1 / 10</strong><button class="text" id="prev">이전 상황</button></div>
 <div id="progress-bar" aria-hidden="true"></div>
-<article id="card-front"><div class="storyside"><span class="flag">교실 속 딜레마</span><h2 id="scenario-title" tabindex="-1"></h2><p id="scenario-description"></p><svg viewBox="0 0 440 145" class="route" aria-hidden="true">
-<g fill="none" stroke="#a5dacc" opacity=".23"><path d="M-6 72Q29 114 77 81T164 44T236 27T336 21T453 26M-8 91Q30 133 79 98T177 55T250 39T349 38T448 38M-10 112Q24 153 95 112T196 75T273 52T405 53T460 65"/>
-<circle cx="345" cy="71" r="67"/><circle cx="345" cy="71" r="53"/><circle cx="345" cy="71" r="62"/><path d="M345 0V145M260 71H435"/></g>
-<path d="M0 135L94 86L167 116L247 57L358 119L440 77V145H0" fill="#258776"/>
-<path d="M0 125L52 100L114 123L201 82L253 103L329 82L440 135V145H0" fill="#499e87"/>
-<path d="M20 117Q42 59 83 66T148 86C226 79 224 16 279 48" fill="none" stroke="#fbdd95" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"/>
-<g fill="#ffe39d"><circle cx="20" cy="117" r="5"/><circle cx="148" cy="86" r="6"/><path d="M129 14l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM202 19l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
-<g transform="translate(345 71)"><circle cy="4" r="48" fill="#114445"/><circle r="47" fill="#ffe3a3"/><circle r="40" fill="#fffbed" stroke="#226a61" stroke-width="1.5"/>
-<path d="M0 -36v7m0 58v7M-36 0h7m58 0h7" stroke="#226a61" stroke-width="3"/>
-<g id="dial" transform="rotate(34)"><path d="M0 -34L10 0L0 34L-10 0Z" fill="#1e877e"/><path d="M0 -34L10 0H-10Z" fill="#ed7652"/><circle r="5" fill="#fff8d8" stroke="#226a61" stroke-width="2"/></g></g></svg></div><div class="workside"><div id="choices-container"></div></div></article>
+<article id="card-front"><div class="storyside"><span class="flag">교실 속 딜레마</span><h2 id="scenario-title" tabindex="-1"></h2><p id="scenario-description"></p><div class="oldchart" aria-hidden="true"><i></i><img id="dial" src="./compass.png" alt=""></div></div><div class="workside"><div id="choices-container"></div></div></article>
 <article id="card-back" hidden><div class="storyside"><span class="flag">내가 고른 답</span><p id="choice-summary"></p><h2 id="result-title" tabindex="-1"></h2></div><div class="workside"><div id="result-explanation"></div><div class="row"><button id="rethink">선택 바꾸기</button><button class="primary" id="next-btn">다음 상황</button></div></div></article>
 </section>
 <section class="paper" id="completion-screen" hidden>

@@ -4,7 +4,7 @@ let index=0,feedback=false;
 function openCase(focus=true){
  feedback=false;
  const item=scenarios[index];
- el('dial').setAttribute('transform','rotate('+(34+index*36)+')');
+ el('dial').style.setProperty('--direction',(index*7-19)+'deg');
  el('game-container').hidden=false;el('completion-screen').hidden=true;
  el('card-front').hidden=false;el('card-back').hidden=true;
  el('prev').hidden=index===0;
